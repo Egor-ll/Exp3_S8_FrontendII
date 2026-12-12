@@ -1,5 +1,6 @@
 export async function fetchWorkoutDetails(id) {
-  const response = await fetch(new URL('graphql', window.location.href), {
+  const base = document.querySelector('meta[name="app-base"]')?.content.replace(/\/$/, '') || '';
+  const response = await fetch(`${base}/graphql`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ query: 'query WorkoutDetails($id: ID!) { workout(id: $id) { exercises { name sets reps } calories } }', variables: { id } }),
